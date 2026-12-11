@@ -179,15 +179,16 @@ static void ptype##s_precompute_wbits(ptype##_affine table[], size_t wbits, \
             point = *points ? *points++ : point+1; \
             ptype##_precompute_row(row, stride, point); \
             ptype##s_to_affine(&table[top], pp, stride); \
-            for (j = stride; j < nwin; j += stride) { \
+            for (j = stride; j < nwin;) { \
                 n = (j+stride) <= nwin ? stride : nwin-j; \
-                for (k = 0; k < n-1; k++) \
-                    ptype##_add_affine(&row[k], &row[stride-1], &table[top+k]); \
-                if (j == stride) \
-                    ptype##_double(&row[k], &row[stride-1]); \
-                else \
-                    ptype##_add_affine(&row[k], &row[stride-1], &table[top+k]); \
-                ptype##s_to_affine(&table[top+j], pp, n); \
+                for (k = 0; k < n; k += 2, j += 2) { \
+                    ptype##_add_affine(&row[k], &row[k ? k-1 : stride-1], \
+                                       &table[top]); \
+                    vec_copy(&row[k+1], &table[top+j/2], sizeof(table[0])); \
+                    vec_copy(&row[k+1].Z, BLS12_381_Rx.p, sizeof(row[0].Z)); \
+                    ptype##_double(&row[k+1], &row[k+1]); \
+                } \
+                ptype##s_to_affine(&table[top+j-n], pp, n); \
             } \
         } \
     } \
