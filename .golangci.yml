@@ -6,6 +6,7 @@ linters:
     - copyloopvar                       # go>=1.22
     - cyclop
     - dupword
+    - exhaustruct
     - forbidigo
     - funlen
     - gochecknoglobals
@@ -14,6 +15,7 @@ linters:
     - gocritic
     - gocyclo
     - godot
+    - gomodguard
     - intrange                          # go>=1.22
     - lll
     - mnd
