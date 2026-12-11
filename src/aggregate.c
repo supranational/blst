@@ -97,9 +97,9 @@ const void *blst_pairing_get_dst(const PAIRING *ctx)
  */
 static BLST_ERROR PAIRING_Aggregate_PK_in_G2(PAIRING *ctx,
                                              const POINTonE2_affine *PK,
-                                             size_t pk_groupcheck,
+                                             int pk_groupcheck,
                                              const POINTonE1_affine *sig,
-                                             size_t sig_groupcheck,
+                                             int sig_groupcheck,
                                              const byte *scalar, size_t nbits,
                                              const void *msg, size_t msg_len,
                                              const void *aug, size_t aug_len)
@@ -121,7 +121,7 @@ static BLST_ERROR PAIRING_Aggregate_PK_in_G2(PAIRING *ctx,
 
         FROM_AFFINE(P, sig);
 
-        if (sig_groupcheck && !POINTonE1_in_G1(P))
+        if (sig_groupcheck&1 && !POINTonE1_in_G1(P))
             return BLST_POINT_NOT_IN_GROUP;
 
         if (ctx->ctrl & AGGR_SIGN_SET) {
@@ -151,7 +151,7 @@ static BLST_ERROR PAIRING_Aggregate_PK_in_G2(PAIRING *ctx,
         if (vec_is_zero(PK, sizeof(*PK)))
             return BLST_PK_IS_INFINITY;
 
-        if (pk_groupcheck) {
+        if (pk_groupcheck&1) {
             POINTonE2 P[1];
 
             FROM_AFFINE(P, PK);
@@ -213,9 +213,9 @@ BLST_ERROR blst_pairing_mul_n_aggregate_pk_in_g2(PAIRING *ctx,
 
 BLST_ERROR blst_pairing_chk_n_aggr_pk_in_g2(PAIRING *ctx,
                                             const POINTonE2_affine *PK,
-                                            size_t pk_grpchk,
+                                            int pk_grpchk,
                                             const POINTonE1_affine *signature,
-                                            size_t sig_grpchk,
+                                            int sig_grpchk,
                                             const void *msg, size_t msg_len,
                                             const void *aug, size_t aug_len)
 {   return PAIRING_Aggregate_PK_in_G2(ctx, PK, pk_grpchk, signature, sig_grpchk,
@@ -224,9 +224,9 @@ BLST_ERROR blst_pairing_chk_n_aggr_pk_in_g2(PAIRING *ctx,
 
 BLST_ERROR blst_pairing_chk_n_mul_n_aggr_pk_in_g2(PAIRING *ctx,
                                                   const POINTonE2_affine *PK,
-                                                  size_t pk_grpchk,
+                                                  int pk_grpchk,
                                                   const POINTonE1_affine *sig,
-                                                  size_t sig_grpchk,
+                                                  int sig_grpchk,
                                                   const byte *scalar,
                                                   size_t nbits,
                                                   const void *msg,
@@ -240,9 +240,9 @@ BLST_ERROR blst_pairing_chk_n_mul_n_aggr_pk_in_g2(PAIRING *ctx,
 
 static BLST_ERROR PAIRING_Aggregate_PK_in_G1(PAIRING *ctx,
                                              const POINTonE1_affine *PK,
-                                             size_t pk_groupcheck,
+                                             int pk_groupcheck,
                                              const POINTonE2_affine *sig,
-                                             size_t sig_groupcheck,
+                                             int sig_groupcheck,
                                              const byte *scalar, size_t nbits,
                                              const void *msg, size_t msg_len,
                                              const void *aug, size_t aug_len)
@@ -264,7 +264,7 @@ static BLST_ERROR PAIRING_Aggregate_PK_in_G1(PAIRING *ctx,
 
         FROM_AFFINE(P, sig);
 
-        if (sig_groupcheck && !POINTonE2_in_G2(P))
+        if (sig_groupcheck&1 && !POINTonE2_in_G2(P))
             return BLST_POINT_NOT_IN_GROUP;
 
         if (ctx->ctrl & AGGR_SIGN_SET) {
@@ -296,7 +296,7 @@ static BLST_ERROR PAIRING_Aggregate_PK_in_G1(PAIRING *ctx,
         if (vec_is_zero(PK, sizeof(*PK)))
             return BLST_PK_IS_INFINITY;
 
-        if (pk_groupcheck) {
+        if (pk_groupcheck&1) {
             POINTonE1 P[1];
 
             FROM_AFFINE(P, PK);
@@ -362,9 +362,9 @@ BLST_ERROR blst_pairing_mul_n_aggregate_pk_in_g1(PAIRING *ctx,
 
 BLST_ERROR blst_pairing_chk_n_aggr_pk_in_g1(PAIRING *ctx,
                                             const POINTonE1_affine *PK,
-                                            size_t pk_grpchk,
+                                            int pk_grpchk,
                                             const POINTonE2_affine *signature,
-                                            size_t sig_grpchk,
+                                            int sig_grpchk,
                                             const void *msg, size_t msg_len,
                                             const void *aug, size_t aug_len)
 {   return PAIRING_Aggregate_PK_in_G1(ctx, PK, pk_grpchk, signature, sig_grpchk,
@@ -373,9 +373,9 @@ BLST_ERROR blst_pairing_chk_n_aggr_pk_in_g1(PAIRING *ctx,
 
 BLST_ERROR blst_pairing_chk_n_mul_n_aggr_pk_in_g1(PAIRING *ctx,
                                                   const POINTonE1_affine *PK,
-                                                  size_t pk_grpchk,
+                                                  int pk_grpchk,
                                                   const POINTonE2_affine *sig,
-                                                  size_t sig_grpchk,
+                                                  int sig_grpchk,
                                                   const byte *scalar,
                                                   size_t nbits,
                                                   const void *msg,
