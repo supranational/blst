@@ -65,7 +65,7 @@ func (tree *rbTree) insert(data *[]byte) bool {
 
     /* graft |z| */
     if k > 0 {
-        nodes[k-1].leafs[dirs[k-1]] = z
+        nodes[k-1].leafs[dirs[k-1]] = z //nolint:gosec
     } else {
         tree.root = z
     }
@@ -134,10 +134,9 @@ func (tree *rbTree) insert(data *[]byte) bool {
 func Uniq(msgs []Message) bool {
     n := len(msgs)
 
-    if n == 1 { //nolint:staticcheck
-        return true
-    } else if n == 2 {
-        return !bytes.Equal(msgs[0], msgs[1])
+    switch n {
+    case 1: return true
+    case 2: return !bytes.Equal(msgs[0], msgs[1])
     }
 
     var tree rbTree
