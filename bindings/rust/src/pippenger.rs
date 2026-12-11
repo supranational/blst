@@ -150,7 +150,7 @@ macro_rules! pippenger_mult_impl {
 
                 let pool = mt::da_pool();
                 let ncpus = pool.max_count();
-                if ncpus < 2 {
+                if ncpus < 2 || npoints < 2 {
                     let p: [*const $point_affine; 2] = [&self[0], ptr::null()];
                     let s: [*const u8; 2] = [&scalars[0], ptr::null()];
 
