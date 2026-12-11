@@ -389,9 +389,11 @@ public:
 #ifndef SWIG
     P1_Affines() {}
     P1_Affines(size_t wbits, const P1_Affine* const points[], size_t npoints)
-    {   if (wbits < 2 || wbits > 25 ||
+    {   if (wbits < 2 || wbits > 24 ||
             npoints > (((size_t)0-1) >> wbits) / sizeof(blst_p1_affine))
             throw std::out_of_range("invalid 'wbits' parameter");
+        if (npoints == 0)
+            throw std::out_of_range("empty set is not allowed");
 
         this->wbits = wbits;
         this->npoints = npoints;
@@ -410,9 +412,11 @@ public:
         P1_Affines(wbits, &points.at(0), points.size()) {}
 
     P1_Affines(size_t wbits, const P1* const points[], size_t npoints)
-    {   if (wbits < 2 || wbits > 25 ||
+    {   if (wbits < 2 || wbits > 24 ||
             npoints > (((size_t)0-1) >> wbits) / sizeof(blst_p1_affine))
             throw std::out_of_range("invalid 'wbits' parameter");
+        if (npoints == 0)
+            throw std::out_of_range("empty set is not allowed");
 
         size_t cap = npoints << (wbits-1);
 
@@ -711,9 +715,11 @@ public:
 #ifndef SWIG
     P2_Affines() {}
     P2_Affines(size_t wbits, const P2_Affine* const points[], size_t npoints)
-    {   if (wbits < 2 || wbits > 25 ||
+    {   if (wbits < 2 || wbits > 24 ||
             npoints > (((size_t)0-1) >> wbits) / sizeof(blst_p2_affine))
             throw std::out_of_range("invalid 'wbits' parameter");
+        if (npoints == 0)
+            throw std::out_of_range("empty set is not allowed");
 
         this->wbits = wbits;
         this->npoints = npoints;
@@ -732,9 +738,11 @@ public:
         P2_Affines(wbits, &points.at(0), points.size()) {}
 
     P2_Affines(size_t wbits, const P2* const points[], size_t npoints)
-    {   if (wbits < 2 || wbits > 25 ||
+    {   if (wbits < 2 || wbits > 24 ||
             npoints > (((size_t)0-1) >> wbits) / sizeof(blst_p2_affine))
             throw std::out_of_range("invalid 'wbits' parameter");
+        if (npoints == 0)
+            throw std::out_of_range("empty set is not allowed");
 
         size_t cap = npoints << (wbits-1);
 
