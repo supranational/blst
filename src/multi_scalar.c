@@ -318,7 +318,9 @@ static size_t pippenger_window_size(size_t npoints)
 
     for (wbits=0; npoints>>=1; wbits++) ;
 
-    if (wbits > 12)
+    if (wbits > 27)
+        return 24;
+    else if (wbits > 12)
         return wbits - 3;
     else if (wbits > 8)
         return wbits - 2;
