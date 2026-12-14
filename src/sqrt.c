@@ -36,13 +36,15 @@ static void sqr_n_mul_fp(vec384 out, const vec384 a, size_t count,
         sqr_fp(out, a);
         a = out;
     }
-    mul_fp(out, out, b);
+    if (b != NULL)
+        mul_fp(out, out, b);
 }
 # endif
 
 # define sqr(ret,a)		sqr_fp(ret,a)
 # define mul(ret,a,b)		mul_fp(ret,a,b)
 # define sqr_n_mul(ret,a,n,b)	sqr_n_mul_fp(ret,a,n,b)
+# define sqr_n(ret,a,n)		sqr_n_mul_fp(ret,a,n,NULL)
 
 # include "sqrt-addchain.h"
 static void recip_sqrt_fp_3mod4(vec384 out, const vec384 inp)
@@ -52,6 +54,7 @@ static void recip_sqrt_fp_3mod4(vec384 out, const vec384 inp)
 # undef RECIP_SQRT_MOD_BLS12_381_P
 
 # undef sqr_n_mul
+# undef sqr_n
 # undef sqr
 # undef mul
 #endif

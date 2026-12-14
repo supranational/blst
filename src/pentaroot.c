@@ -48,13 +48,15 @@ static void sqr_n_mul_fr(vec256 out, const vec256 a, size_t count,
         sqr_fr(out, a);
         a = out;
     } while (--count);
-    mul_fr(out, out, b);
+    if (b != NULL)
+        mul_fr(out, out, b);
 }
 # endif
 
 # define sqr(ret,a)		sqr_fr(ret,a)
 # define mul(ret,a,b)		mul_fr(ret,a,b)
 # define sqr_n_mul(ret,a,n,b)	sqr_n_mul_fr(ret,a,n,b)
+# define sqr_n(ret,a,n)		sqr_n_mul_fr(ret,a,n,NULL)
 
 # include "pentaroot-addchain.h"
 void blst_fr_pentaroot(vec256 out, const vec256 inp)
@@ -62,6 +64,7 @@ void blst_fr_pentaroot(vec256 out, const vec256 inp)
 # undef PENTAROOT_MOD_BLS12_381_r
 
 # undef sqr_n_mul
+# undef sqr_n
 # undef sqr
 # undef mul
 #endif

@@ -27,6 +27,7 @@ static void flt_reciprocal_fp(vec384 out, const vec384 inp)
 # define sqr(ret,a)		sqr_fp(ret,a)
 # define mul(ret,a,b)		mul_fp(ret,a,b)
 # define sqr_n_mul(ret,a,n,b)	sqr_n_mul_fp(ret,a,n,b)
+# define sqr_n(ret,a,n)		sqr_n_mul_fp(ret,a,n,NULL)
 
 # include "recip-addchain.h"
 static void flt_reciprocal_fp(vec384 out, const vec384 inp)
@@ -35,6 +36,7 @@ static void flt_reciprocal_fp(vec384 out, const vec384 inp)
 }
 # undef RECIPROCAL_MOD_BLS12_381_P
 # undef sqr_n_mul
+# undef sqr_n
 # undef mul
 # undef sqr
 #endif
