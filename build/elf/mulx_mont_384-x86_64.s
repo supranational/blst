@@ -2601,28 +2601,30 @@ sqr_n_mul_mont_383$1:
 
 	movq	%r8,(%rsp)
 	movq	%r9,24(%rsp)
-	movq	0(%r9),%xmm2
+	leaq	-128(%rbx),%rsi
 	leaq	-128(%rcx),%rcx
 
 .Loop_sqrx_383:
 	movd	%r10d,%xmm1
-	leaq	-128(%rbx),%rsi
 
 	mulxq	%rdx,%r8,%r9
 	call	__mulx_mont_383_nonred
 
 	movd	%xmm1,%r10d
+	leaq	-128(%rbx),%rsi
 	decl	%r10d
 	jnz	.Loop_sqrx_383
 
-	movq	%rdx,%r14
-.byte	102,72,15,126,210
-	leaq	-128(%rbx),%rsi
 	movq	24(%rsp),%rbx
+	testq	%rbx,%rbx
+	jz	.Lsqrx_n_383_done
+
+	movq	(%rbx),%rdx
 
 	mulxq	%r14,%r8,%r9
 	call	__mulx_mont_384
 
+.Lsqrx_n_383_done:
 	movq	40(%rsp),%r15
 .cfi_restore	%r15
 	movq	48(%rsp),%r14

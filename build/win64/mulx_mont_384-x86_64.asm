@@ -2683,28 +2683,30 @@ endif
 
 	mov	QWORD PTR[rsp],r8
 	mov	QWORD PTR[24+rsp],r9
-	movq	xmm2,QWORD PTR[r9]
+	lea	rsi,QWORD PTR[((-128))+rbx]
 	lea	rcx,QWORD PTR[((-128))+rcx]
 
 $L$oop_sqrx_383::
 	movd	xmm1,r10d
-	lea	rsi,QWORD PTR[((-128))+rbx]
 
 	mulx	r9,r8,rdx
 	call	__mulx_mont_383_nonred
 
 	movd	r10d,xmm1
+	lea	rsi,QWORD PTR[((-128))+rbx]
 	dec	r10d
 	jnz	$L$oop_sqrx_383
 
-	mov	r14,rdx
-DB	102,72,15,126,210
-	lea	rsi,QWORD PTR[((-128))+rbx]
 	mov	rbx,QWORD PTR[24+rsp]
+	test	rbx,rbx
+	jz	$L$sqrx_n_383_done
+
+	mov	rdx,QWORD PTR[rbx]
 
 	mulx	r9,r8,r14
 	call	__mulx_mont_384
 
+$L$sqrx_n_383_done::
 	mov	r15,QWORD PTR[40+rsp]
 
 	mov	r14,QWORD PTR[48+rsp]

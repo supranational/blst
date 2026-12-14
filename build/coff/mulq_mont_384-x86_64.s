@@ -3081,12 +3081,11 @@ sqr_n_mul_mont_383:
 	movq	%r8,0(%rsp)
 	movq	%rdi,8(%rsp)
 	movq	%rcx,16(%rsp)
-	leaq	32(%rsp),%rdi
 	movq	%r9,24(%rsp)
-	movq	(%r9),%xmm2
 
 .Loop_sqr_383:
 	movd	%edx,%xmm1
+	leaq	32(%rsp),%rdi
 
 	call	__sqrq_384
 
@@ -3096,6 +3095,7 @@ sqr_n_mul_mont_383:
 	call	__mulq_by_1_mont_384
 
 	movd	%xmm1,%edx
+	movq	8(%rsp),%rdi
 	addq	48(%rsi),%r14
 	adcq	56(%rsi),%r15
 	adcq	64(%rsi),%r8
@@ -3114,11 +3114,12 @@ sqr_n_mul_mont_383:
 	decl	%edx
 	jnz	.Loop_sqr_383
 
-.byte	102,72,15,126,208
 	movq	%rbx,%rcx
 	movq	24(%rsp),%rbx
+	testq	%rbx,%rbx
+	jz	.Lsqr_n_383_done
 
-
+	movq	0(%rbx),%rax
 
 
 
@@ -3128,6 +3129,7 @@ sqr_n_mul_mont_383:
 
 	call	__mulq_mont_384
 
+.Lsqr_n_383_done:
 	leaq	136(%rsp),%r8
 	movq	136(%rsp),%r15
 

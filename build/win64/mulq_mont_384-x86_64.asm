@@ -3113,12 +3113,11 @@ $L$SEH_body_sqr_n_mul_mont_383::
 	mov	QWORD PTR[rsp],r8
 	mov	QWORD PTR[8+rsp],rdi
 	mov	QWORD PTR[16+rsp],rcx
-	lea	rdi,QWORD PTR[32+rsp]
 	mov	QWORD PTR[24+rsp],r9
-	movq	xmm2,QWORD PTR[r9]
 
 $L$oop_sqr_383::
 	movd	xmm1,edx
+	lea	rdi,QWORD PTR[32+rsp]
 
 	call	__sqrq_384
 
@@ -3128,6 +3127,7 @@ $L$oop_sqr_383::
 	call	__mulq_by_1_mont_384
 
 	movd	edx,xmm1
+	mov	rdi,QWORD PTR[8+rsp]
 	add	r14,QWORD PTR[48+rsi]
 	adc	r15,QWORD PTR[56+rsi]
 	adc	r8,QWORD PTR[64+rsi]
@@ -3146,11 +3146,12 @@ $L$oop_sqr_383::
 	dec	edx
 	jnz	$L$oop_sqr_383
 
-DB	102,72,15,126,208
 	mov	rcx,rbx
 	mov	rbx,QWORD PTR[24+rsp]
+	test	rbx,rbx
+	jz	$L$sqr_n_383_done
 
-
+	mov	rax,QWORD PTR[rbx]
 
 
 
@@ -3160,6 +3161,7 @@ DB	102,72,15,126,208
 
 	call	__mulq_mont_384
 
+$L$sqr_n_383_done::
 	lea	r8,QWORD PTR[136+rsp]
 	mov	r15,QWORD PTR[136+rsp]
 

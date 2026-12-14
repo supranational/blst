@@ -915,9 +915,13 @@ sqr_n_mul_mont_383:
 
 	cbnz	x2,.Loop_sqr_383
 
+	ldr	x2, [x29, #13*__SIZEOF_POINTER__]	// pull r_ptr
+	cbz	x17,.Lsqr_n_383_done
+
 	mov	x2,x17
 	ldr	x17,[x17]
 	bl	__mul_mont_384
+.Lsqr_n_383_done:
 	ldr	x30,[x29,#__SIZEOF_POINTER__]
 
 	stp	x11,x12,[x2]
