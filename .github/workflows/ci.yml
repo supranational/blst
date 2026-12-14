@@ -98,7 +98,7 @@ jobs:
             echo
         fi
         if [ $RUNNER_OS = "Linux" ]; then
-            if [ `uname -p` = "x86_64" ]; then
+            if [ `uname -m` = "x86_64" ]; then
                 echo '--- test legacy ISA support'
                 echo
                 env RUSTFLAGS="-Ctarget-cpu=x86-64-v2" \
