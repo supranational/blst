@@ -702,9 +702,13 @@ sqr_n_mul_mont_383:
 
 	cbnz	$b_ptr,.Loop_sqr_383
 
+	ldr	c2, [c29, #13*__SIZEOF_POINTER__]	// pull r_ptr
+	cbz	$bi,.Lsqr_n_383_done
+
 	cmov	$b_ptr,$bi
 	ldr	$bi,[$bi]
 	bl	__mul_mont_384
+.Lsqr_n_383_done:
 	ldr	c30,[c29,#__SIZEOF_POINTER__]
 
 	stp	@a[0],@a[1],[$b_ptr]

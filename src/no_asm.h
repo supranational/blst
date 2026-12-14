@@ -632,7 +632,8 @@ void sqr_n_mul_mont_383(vec384 ret, const vec384 a, size_t count,
         mul_mont_nonred_n(ret, a, a, p, n0, NLIMBS(384));
         a = ret;
     }
-    mul_mont_n(ret, ret, b, p, n0, NLIMBS(384));
+    if (b != NULL)
+        mul_mont_n(ret, ret, b, p, n0, NLIMBS(384));
 }
 
 #if defined(__GNUC__) || defined(__clang__)

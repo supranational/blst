@@ -2093,28 +2093,30 @@ sqr_n_mul_mont_383\$1:
 
 	mov	$n0, (%rsp)
 	mov	%r9, 8*3(%rsp)		# 6th, multiplicand argument
-	movq	8*0(%r9), %xmm2		# prefetch b[0]
+	lea	-128($b_ptr), $a_ptr	# control u-op density
 	lea	-128($n_ptr), $n_ptr	# control u-op density
 
 .Loop_sqrx_383:
 	movd	@acc[2]d, %xmm1
-	lea	-128($b_ptr), $a_ptr	# control u-op density
 
 	mulx	%rdx, @acc[0], @acc[1]	# a[0]*a[0]
 	call	__mulx_mont_383_nonred	# omitting full reduction gives ~15%
 					# in addition-chains
 	movd	%xmm1, @acc[2]d
+	lea	-128($b_ptr), $a_ptr	# control u-op density
 	dec	@acc[2]d
 	jnz	.Loop_sqrx_383
 
-	mov	%rdx, @acc[6]
-	movq	%xmm2, %rdx		# b[0]
-	lea	-128($b_ptr), $a_ptr	# control u-op density
 	mov	8*3(%rsp), $b_ptr	# 6th, multiplicand argument
+	test	$b_ptr, $b_ptr
+	jz	.Lsqrx_n_383_done
+
+	mov	($b_ptr), %rdx		# b[0]
 
 	mulx	@acc[6], @acc[0], @acc[1]	# a[0]*b[0]
 	call	__mulx_mont_384
 
+.Lsqrx_n_383_done:
 	mov	8*5(%rsp),%r15
 .cfi_restore	%r15
 	mov	8*6(%rsp),%r14

@@ -2329,12 +2329,11 @@ sqr_n_mul_mont_383:
 	mov	$n0, 8*0(%rsp)
 	mov	$r_ptr, 8*1(%rsp)	# to __mulq_mont_384
 	mov	$n_ptr, 8*2(%rsp)
-	lea	8*4(%rsp), $r_ptr
 	mov	%r9, 8*3(%rsp)		# 6th, multiplicand argument
-	movq	(%r9), %xmm2		# prefetch b[0]
 
 .Loop_sqr_383:
 	movd	%edx, %xmm1		# loop counter
+	lea	8*4(%rsp), $r_ptr
 
 	call	__sqrq_384
 
@@ -2344,6 +2343,7 @@ sqr_n_mul_mont_383:
 	call	__mulq_by_1_mont_384
 
 	movd	%xmm1, %edx		# loop counter
+	mov	8*1(%rsp), $r_ptr
         add     8*6($a_ptr), @acc[6]	# just accumulate upper half
         adc     8*7($a_ptr), @acc[7]
         adc     8*8($a_ptr), @acc[0]
@@ -2362,11 +2362,12 @@ sqr_n_mul_mont_383:
 	dec	%edx
 	jnz	.Loop_sqr_383
 
-	movq	%xmm2, %rax		# b[0]
 	mov	$b_ptr, $n_ptr
 	mov	8*3(%rsp), $b_ptr	# 6th, multiplicand argument
+	test	$b_ptr, $b_ptr
+	jz	.Lsqr_n_383_done
 
-	#movq	8*0($b_ptr), %rax
+	movq	8*0($b_ptr), %rax
 	#mov	8*0($a_ptr), @acc[6]
 	#mov	8*1($a_ptr), @acc[7]
 	#mov	8*2($a_ptr), @acc[4]
@@ -2376,6 +2377,7 @@ sqr_n_mul_mont_383:
 
 	call	__mulq_mont_384		# formally one can omit full reduction
 					# even after multiplication...
+.Lsqr_n_383_done:
 	lea	8*17(%rsp), %r8		# size optimization
 	mov	8*17(%rsp), %r15
 .cfi_restore	%r15
