@@ -9,6 +9,7 @@ on:
       - 'build/**'
       - 'bindings/go/**'
       - 'bindings/rust/**'
+      - '.github/workflows/ci.yml'
   pull_request:
     branches:
       - master
@@ -98,6 +99,10 @@ jobs:
         fi
         if [ $RUNNER_OS = "Linux" ]; then
             if [ `uname -p` = "x86_64" ]; then
+                echo '--- test legacy ISA support'
+                echo
+                env RUSTFLAGS="-Ctarget-cpu=x86-64-v2" \
+                    cargo test --release
                 echo '--- test -mlvi-hardening'
                 echo
                 env CC=clang CFLAGS="-mlvi-hardening -D__SGX_LVI_HARDENING__" \
@@ -136,6 +141,10 @@ jobs:
             cargo clean -p blst --release --target=aarch64-apple-ios
             echo
         elif [ $RUNNER_OS = "Windows" -a $RUNNER_ARCH = "X64" ]; then
+            echo '--- test legacy ISA support'
+            echo
+            env RUSTFLAGS="-Ctarget-cpu=x86-64-v2" \
+                cargo test --release
             if which clang-cl > /dev/null 2>&1; then
                 echo '-- test i686-pc-windows-msvc'
                 echo
