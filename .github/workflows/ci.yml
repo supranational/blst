@@ -93,6 +93,7 @@ jobs:
             echo
             rustup target add wasm32-wasip1
             env CARGO_TARGET_WASM32_WASIP1_RUNNER=~/.wasmtime/bin/wasmtime \
+                CARGO_PROFILE_RELEASE_DEBUG_ASSERTIONS=true \
                 cargo test --release --target=wasm32-wasip1
             cargo clean -p blst --release --target=wasm32-wasip1
             echo

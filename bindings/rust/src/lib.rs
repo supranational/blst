@@ -135,7 +135,7 @@ impl PartialEq for blst_p2_affine {
 
 impl Default for blst_fp12 {
     fn default() -> Self {
-        unsafe { *blst_fp12_one() }
+        unsafe { blst_fp12_one().read_unaligned() }
     }
 }
 
@@ -2404,7 +2404,7 @@ mod sk_test {
             blst_p2_mult(&mut p2, &p2, sk.b.as_ptr(), 255);
         }
 
-        assert_eq!(p1, unsafe { *blst_p1_generator() });
-        assert_eq!(p2, unsafe { *blst_p2_generator() });
+        assert_eq!(p1, unsafe { blst_p1_generator().read_unaligned() });
+        assert_eq!(p2, unsafe { blst_p2_generator().read_unaligned() });
     }
 }
