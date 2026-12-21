@@ -409,10 +409,6 @@ static inline void vec_czero(void *ret, size_t num, bool_t cbit)
 # pragma warning(disable: 4127 4189)
 #endif
 
-#if !defined(__wasm__) && __STDC_HOSTED__-0 != 0
-# include <stdlib.h>
-#endif
-
 #if defined(__GNUC__)
 # ifndef alloca
 #  define alloca(s) __builtin_alloca(s)
@@ -423,6 +419,16 @@ static inline void vec_czero(void *ret, size_t num, bool_t cbit)
 # include <malloc.h>
 # ifndef alloca
 #  define alloca(s) _alloca(s)
+# endif
+#endif
+
+#if !defined(__STDC_VERSION__) || __STDC_VERSION__ < 201112
+# if defined(__GNUC__) || defined(__clang__)
+#  define _Alignas(n) __attribute__((aligned(n)))
+# elif defined(_MSC_VER)
+#  define _Alignas(n) __declspec(align(n))
+# else
+#  define _Alignas(n)
 # endif
 #endif
 
