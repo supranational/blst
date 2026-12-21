@@ -17,6 +17,7 @@ static const vec384 B_E1 = {        /* (4 << 384) % P */
     TO_LIMB_T(0x8ec9733bbf78ab2f), TO_LIMB_T(0x09d645513d83de7e)
 };
 
+_Alignas(8)
 const POINTonE1 BLS12_381_G1 = {    /* generator point [in Montgomery] */
   /* (0x17f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905
    *    a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb << 384) % P */
@@ -31,6 +32,7 @@ const POINTonE1 BLS12_381_G1 = {    /* generator point [in Montgomery] */
   { ONE_MONT_P }
 };
 
+_Alignas(8)
 const POINTonE1 BLS12_381_NEG_G1 = { /* negative generator [in Montgomery] */
   /* (0x17f1d3a73197d7942695638c4fa9ac0fc3688c4f9774b905
    *    a14e3a3f171bac586c55e83ff97a1aeffb3af00adb22c6bb << 384) % P */

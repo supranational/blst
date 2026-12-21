@@ -14,6 +14,7 @@ const vec384 BLS12_381_P = {    /* (z-1)^2 * (z^4 - z^2 + 1)/3 + z */
 };
 const limb_t BLS12_381_p0 = (limb_t)0x89f3fffcfffcfffd;  /* -1/P */
 
+_Alignas(8)
 const radix384 BLS12_381_Rx = { /* (1<<384)%P, "radix", one-in-Montgomery */
   { { ONE_MONT_P },
     { 0 } }
