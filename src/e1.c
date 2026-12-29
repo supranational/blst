@@ -406,7 +406,8 @@ static const vec384 beta = {            /* such that beta^3 - 1 = 0  */
 
 static void sigma(POINTonE1 *out, const POINTonE1 *in)
 {
-    vec_copy(out->X, in->X, 2*sizeof(out->X));
+    if (out != in)
+        vec_copy(out->X, in->X, 2*sizeof(out->X));
     mul_fp(out->Z, in->Z, beta);
 }
 
