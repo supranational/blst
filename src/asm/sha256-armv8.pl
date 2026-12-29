@@ -441,6 +441,11 @@ $code.=<<___;
 	 cmov	$Xfer,sp
 	b.ne	.L_00_48
 
+	eor.8	$T0,$T0,$T0
+	eor.8	$T1,$T1,$T1
+	st1.32	{$T0-$T1},[$Xfer],#32		// scrub the stack
+	st1.32	{$T0-$T1},[$Xfer]
+
 	ldr	c29,[c29]
 	add	csp,csp,#16*4+2*__SIZEOF_POINTER__
 	ret

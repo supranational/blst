@@ -231,6 +231,12 @@ $code.=<<___;
 	mov	$H,$SZ*7($ctx)
 	jb	.Lloop
 
+	xorps	%xmm0,%xmm0
+	movaps	%xmm0,0x00(%rsp)	# scrub the stack
+	movaps	%xmm0,0x10(%rsp)
+	movaps	%xmm0,0x20(%rsp)
+	movaps	%xmm0,0x30(%rsp)
+
 	lea	$framesz+6*8(%rsp),%r11
 .cfi_def_cfa	%r11,8
 	mov	$framesz(%rsp),%r15
