@@ -1031,6 +1031,11 @@ __SIZEOF_POINTER__ SETA 64/8
 	mov	x17,sp
 	bne	|$L_00_48|
 
+	eor	v4.16b,v4.16b,v4.16b
+	eor	v5.16b,v5.16b,v5.16b
+	st1	{v4.4s,v5.4s},[x17],#32
+	st1	{v4.4s,v5.4s},[x17]
+
 	ldr	x29,[x29]
 	add	sp,sp,#16*4+2*__SIZEOF_POINTER__
 	ret

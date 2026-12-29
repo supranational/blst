@@ -1636,6 +1636,12 @@ L$rounds_16_xx:
 	movl	%r11d,28(%rdi)
 	jb	L$loop
 
+	xorps	%xmm0,%xmm0
+	movaps	%xmm0,0(%rsp)
+	movaps	%xmm0,16(%rsp)
+	movaps	%xmm0,32(%rsp)
+	movaps	%xmm0,48(%rsp)
+
 	leaq	64+24+48(%rsp),%r11
 .cfi_def_cfa	%r11,8
 	movq	64+24(%rsp),%r15

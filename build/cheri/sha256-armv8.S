@@ -1037,6 +1037,11 @@ blst_sha256_block_data_order:
 	mov	c17,csp
 	b.ne	.L_00_48
 
+	eor	v4.16b,v4.16b,v4.16b
+	eor	v5.16b,v5.16b,v5.16b
+	st1	{v4.4s,v5.4s},[c17],#32		// scrub the stack
+	st1	{v4.4s,v5.4s},[c17]
+
 	ldr	c29,[c29]
 	add	csp,csp,#16*4+2*__SIZEOF_POINTER__
 	ret
